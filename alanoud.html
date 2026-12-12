@@ -1,0 +1,679 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Alanoud ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe0ec, #f8b6d0, #fff0f5);
+    font-family: 'Georgia', 'Amiri', serif;
+    text-align: center;
+    color: #8e315c;
+    overflow-x: hidden;
+    padding-bottom: 40px;
+}
+
+.container {
+    width: 92%;
+    max-width: 720px;
+    margin: 28px auto;
+    padding: 30px 22px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 3px solid #ffffff;
+    border-radius: 30px;
+    box-shadow: 0 12px 40px rgba(150, 50, 100, 0.18);
+    position: relative;
+    z-index: 2;
+}
+
+/* Navigation Bar */
+.nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px dashed #f7bfd6;
+}
+
+.nav-btn {
+    background: #fff0f6;
+    color: #b93670;
+    border: 2px solid #f3b2ce;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+}
+
+.nav-btn:hover {
+    background: #ffe0ec;
+    transform: translateY(-2px);
+}
+
+.nav-btn.active {
+    background: #d94f8c;
+    color: #ffffff;
+    border-color: #d94f8c;
+    box-shadow: 0 4px 14px rgba(217, 79, 140, 0.35);
+}
+
+/* Pages */
+.page {
+    display: none;
+    animation: fadeIn 0.45s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    font-size: 34px;
+    color: #c04479;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+h2 {
+    color: #c04479;
+    margin-bottom: 14px;
+    font-size: 25px;
+}
+
+.cake {
+    font-size: 75px;
+    animation: bounce 2s infinite;
+}
+
+/* Badge Substitute for Photo */
+.avatar-badge {
+    width: 170px;
+    height: 170px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fff0f6, #fcd3e4);
+    border: 5px solid #ffffff;
+    box-shadow: 0 8px 25px rgba(217, 79, 140, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 3s infinite ease-in-out;
+}
+
+.avatar-badge .emoji-combo {
+    font-size: 52px;
+    margin-bottom: 4px;
+}
+
+.avatar-badge span {
+    font-size: 16px;
+    font-weight: bold;
+    color: #c04479;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 17px;
+    margin: 14px auto;
+    line-height: 1.8;
+    max-width: 540px;
+}
+
+/* Arabic Poetry Box */
+.poetry-box {
+    background: linear-gradient(135deg, #fff5f8, #fef0f5);
+    border: 2px solid #f7c5da;
+    border-radius: 24px;
+    padding: 26px 18px;
+    margin: 22px auto;
+    max-width: 580px;
+    box-shadow: 0 6px 20px rgba(192, 68, 121, 0.08);
+    position: relative;
+}
+
+.poetry-box::before {
+    content: "🌙";
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 26px;
+    background: #ffffff;
+    border-radius: 50%;
+    padding: 4px 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.poetry-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #b93670;
+    margin-bottom: 16px;
+}
+
+.poetry-lines {
+    font-size: 16px;
+    line-height: 2.2;
+    color: #7a264e;
+    direction: rtl;
+}
+
+.poetry-line {
+    margin-bottom: 12px;
+    border-bottom: 1px dashed rgba(247, 197, 218, 0.6);
+    padding-bottom: 10px;
+}
+
+.poetry-line:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.hemistich {
+    display: inline-block;
+    padding: 0 8px;
+}
+
+.separator {
+    color: #e57ba5;
+    margin: 0 8px;
+    font-weight: normal;
+}
+
+/* Buttons */
+button.action-btn {
+    background: #d94f8c;
+    color: #ffffff;
+    border: none;
+    padding: 13px 28px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 14px 6px 6px;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(233, 160, 191, 0.8);
+    font-family: inherit;
+}
+
+button.action-btn:hover {
+    transform: scale(1.06);
+    background: #b93670;
+}
+
+button.secondary-btn {
+    background: #fff0f6;
+    color: #b93670;
+    border: 2px solid #e79ec0;
+    padding: 9px 18px;
+    font-size: 14px;
+    border-radius: 22px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.25s;
+    font-family: inherit;
+}
+
+button.secondary-btn:hover {
+    background: #ffe0ec;
+}
+
+/* Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+    text-align: left;
+    direction: ltr;
+}
+
+.card {
+    background: #fff7fa;
+    border: 2px solid #f7c5da;
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 5px 16px rgba(192, 68, 121, 0.08);
+}
+
+.card-emoji {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.card-title {
+    font-weight: bold;
+    color: #b93670;
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.card-text {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #7c2a50;
+}
+
+.add-box {
+    margin-top: 24px;
+    padding: 18px;
+    background: #fff0f6;
+    border: 2px solid #f5b5d0;
+    border-radius: 22px;
+    text-align: left;
+    direction: ltr;
+}
+
+.add-box input,
+.add-box textarea {
+    width: 100%;
+    padding: 11px 14px;
+    margin-top: 8px;
+    border: 1.5px solid #e8a7c4;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #6b2043;
+    background: #ffffff;
+}
+
+.add-box textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+
+/* Secret Letter Box */
+.envelope {
+    margin-top: 10px;
+    padding: 25px 20px;
+    background: #fff0f6;
+    border: 2px solid #f5b5d0;
+    border-radius: 25px;
+}
+
+#letter {
+    display: none;
+    margin-top: 22px;
+    padding: 24px;
+    background: #ffffff;
+    border-radius: 20px;
+    line-height: 2;
+    animation: fadeIn 0.8s ease;
+}
+
+#letter.show {
+    display: block;
+}
+
+.letter-content {
+    direction: ltr;
+    text-align: center;
+    font-size: 16px;
+    color: #7a264e;
+}
+
+.signature {
+    margin-top: 18px;
+    font-weight: bold;
+    color: #c04479;
+    font-size: 19px;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 24px;
+    animation: floatUp 7s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.footer {
+    margin-top: 28px;
+    font-size: 18px;
+    color: #c04479;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(217, 79, 140, 0.25); }
+    50% { transform: scale(1.04); box-shadow: 0 12px 30px rgba(217, 79, 140, 0.4); }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar" aria-label="Pages navigation">
+        <button class="nav-btn active" onclick="showPage('home', this)">🎂 Home</button>
+        <button class="nav-btn" onclick="showPage('poetryPage', this)">🌙 Poetry</button>
+        <button class="nav-btn" onclick="showPage('memories', this)">📸 Memories</button>
+        <button class="nav-btn" onclick="showPage('letterPage', this)">💌 Secret Letter</button>
+        <button class="nav-btn" onclick="showPage('wishes', this)">✨ Wishes</button>
+    </nav>
+
+    <!-- 1. Home Page -->
+    <section id="home" class="page active">
+        <div class="cake">🎂</div>
+        <h1>Happy Birthday, Alanoud! 💗</h1>
+
+        <p class="subtitle">
+            Today is all about YOU! ✨
+            <br>
+            Having you in our lives is an absolute blessing.
+        </p>
+
+        <!-- Decorative badge instead of photo -->
+        <div class="avatar-badge">
+            <div class="emoji-combo">✨🌙👸</div>
+            <span>ALANOUD</span>
+        </div>
+
+        <p class="subtitle">
+            A little surprise made with lots of love just for you! 🌸
+        </p>
+
+        <div style="margin-top: 15px;">
+            <button class="action-btn" onclick="goToPageById('poetryPage')">
+                Read the Moon Poem 🌙
+            </button>
+            <button class="secondary-btn" onclick="goToPageById('letterPage')">
+                Open Your Secret Letter 💌
+            </button>
+        </div>
+    </section>
+
+    <!-- 2. Poetry Page -->
+    <section id="poetryPage" class="page">
+        <div style="font-size: 56px; animation: bounce 2.5s infinite;">🌙</div>
+        <h2>A Poem for My Sister Alanoud 💗</h2>
+        <p class="subtitle">
+            Like the bright moon that lights up the night sky
+        </p>
+
+        <div class="poetry-box">
+            <div class="poetry-title">يَا بَدْرَ لَيْلِي 🌙</div>
+            <div class="poetry-lines">
+                <div class="poetry-line">
+                    <span class="hemistich">يَا بَدْرَ لَيْلِي إِذَا مَا الظَّلْمَاءُ تَعْتَكِرُ</span>
+                    <span class="separator">◆</span>
+                    <span class="hemistich">أَنْتِ العَنُودُ، وَأَنْتِ النُّورُ وَالزَّهَرُ</span>
+                </div>
+                <div class="poetry-line">
+                    <span class="hemistich">أُخْتِي الَّتِي فِي سَمَاءِ الرُّوحِ مَسْكَنُهَا</span>
+                    <span class="separator">◆</span>
+                    <span class="hemistich">كَأَنَّهَا البَدْرُ فِي العَلْيَاءِ يَزْدَهِرُ</span>
+                </div>
+                <div class="poetry-line">
+                    <span class="hemistich">تَبْسِمُ فَيَغْدُو المَسَاءُ العَذْبُ مُبْتَهِجًا</span>
+                    <span class="separator">◆</span>
+                    <span class="hemistich">وَيَخْجَلُ النَّجْمُ فِي عَيْنَيْكِ وَالقَمَرُ</span>
+                </div>
+                <div class="poetry-line">
+                    <span class="hemistich">دُمْتِ لِيَ النُّورَ يَا أُخْتِي وَيَا سَنَدِي</span>
+                    <span class="separator">◆</span>
+                    <span class="hemistich">مَا حَنَّ قَلْبٌ وَمَا نَادَى بِكِ العُمُرُ</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="action-btn" onclick="goToPageById('memories')">
+            See Our Memories 📸
+        </button>
+    </section>
+
+    <!-- 3. Memories Page -->
+    <section id="memories" class="page">
+        <div style="font-size: 56px;">📸</div>
+        <h2>Our Beautiful Memories</h2>
+        <p class="subtitle">
+            Unforgettable moments and laughter that always make life brighter 💕
+        </p>
+
+        <div id="memoriesList" class="cards-grid">
+            <div class="card">
+                <div class="card-emoji">☀️</div>
+                <div class="card-title">Endless Laughs</div>
+                <div class="card-text">Every single time we talk, the whole mood becomes lighter and happier.</div>
+            </div>
+            <div class="card">
+                <div class="card-emoji">🌸</div>
+                <div class="card-title">Always By My Side</div>
+                <div class="card-text">Having a sister like you is the comfort and support I always cherish.</div>
+            </div>
+            <div class="card">
+                <div class="card-emoji">🎉</div>
+                <div class="card-title">Favorite Celebrations</div>
+                <div class="card-text">Your birthday is always one of the happiest days of the year for all of us.</div>
+            </div>
+        </div>
+
+        <div class="add-box">
+            <div class="card-title">Add a New Memory</div>
+            <input type="text" id="memTitle" placeholder="Memory Title (e.g., Late night chats & coffee)">
+            <textarea id="memText" placeholder="Write a sweet memory with Alanoud..."></textarea>
+            <button class="secondary-btn" onclick="addMemory()">+ Save Memory</button>
+        </div>
+    </section>
+
+    <!-- 4. Secret Letter Page -->
+    <section id="letterPage" class="page">
+        <div class="envelope">
+            <div style="font-size: 70px;">💌</div>
+            <h2>A Special Letter For Alanoud</h2>
+            <p class="subtitle">
+                Words from the heart, written just for you...
+            </p>
+
+            <button class="action-btn" onclick="openLetter()">
+                Open Your Letter 💗
+            </button>
+
+            <div id="letter">
+                <div class="letter-content">
+                    <h2>My Dear Sister Alanoud ❤️</h2>
+                    <p style="margin-top: 15px; font-size: 17px; line-height: 2;">
+                        Happy Birthday to the most wonderful sister in the world!
+                        <br>
+                        You are truly one of the greatest blessings in my life, and the support I am always proud of.
+                        <br>
+                        I wish you a year filled with endless joy, achieved dreams, and success in every step you take.
+                        <br>
+                        Never stop smiling, never stop dreaming, and always remember how special you are.
+                        <br>
+                        May God bless you, protect you, and bring you continuous happiness.
+                        <br>
+                        I love you so much! ❤️
+                    </p>
+                    <div class="signature">
+                        Forever Your Brother ❤️
+                    </div>
+                </div>
+
+                <div style="font-size: 36px; margin-top: 16px;">
+                    🌸 🎀 🦋 🌷
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Wishes Page -->
+    <section id="wishes" class="page">
+        <div style="font-size: 56px;">✨</div>
+        <h2>Wishes & Prayers for the Future</h2>
+        <p class="subtitle">
+            Wishing you a year full of peace, personal growth, and big milestones 🌟
+        </p>
+
+        <div id="wishesList" class="cards-grid">
+            <div class="card">
+                <div class="card-emoji">💖</div>
+                <div class="card-title">Peace & Joy</div>
+                <div class="card-text">May your days always be calm, peaceful, and filled with genuine smiles.</div>
+            </div>
+            <div class="card">
+                <div class="card-emoji">🌟</div>
+                <div class="card-title">Big Achievements</div>
+                <div class="card-text">May God open doors of success, blessing, and distinction in all your pursuits.</div>
+            </div>
+            <div class="card">
+                <div class="card-emoji">🌷</div>
+                <div class="card-title">Health & Blessings</div>
+                <div class="card-text">Wishing you perfect health, safety, and every sincere prayer in your heart answered.</div>
+            </div>
+        </div>
+
+        <div class="add-box">
+            <div class="card-title">Write a Birthday Wish for Alanoud</div>
+            <input type="text" id="wishTitle" placeholder="Wish Title (e.g., Bright Future Ahead)">
+            <textarea id="wishText" placeholder="Write a sweet wish or prayer for her..."></textarea>
+            <button class="secondary-btn" onclick="addWish()">+ Add Wish</button>
+        </div>
+    </section>
+
+    <div class="footer">
+        Made With Love Just For You ❤️
+    </div>
+
+</div>
+
+<script>
+function showPage(pageId, btnElement) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+    const target = document.getElementById(pageId);
+    if (target) target.classList.add("active");
+
+    if (btnElement) {
+        btnElement.classList.add("active");
+    } else {
+        const matchingBtn = Array.from(document.querySelectorAll(".nav-btn"))
+            .find(b => b.getAttribute("onclick") && b.getAttribute("onclick").includes(`'${pageId}'`));
+        if (matchingBtn) matchingBtn.classList.add("active");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goToPageById(pageId) {
+    showPage(pageId, null);
+}
+
+function openLetter() {
+    document.getElementById("letter").classList.add("show");
+}
+
+function escapeHTML(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+function renderCustomItems(storageKey, containerId, defaultEmoji) {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    const container = document.getElementById(containerId);
+    container.querySelectorAll(".custom-card").forEach(el => el.remove());
+
+    saved.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card custom-card";
+        card.innerHTML = `
+            <div class="card-emoji">${defaultEmoji}</div>
+            <div class="card-title">${escapeHTML(item.title)}</div>
+            <div class="card-text">${escapeHTML(item.text)}</div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function addMemory() {
+    const titleInput = document.getElementById("memTitle");
+    const textInput = document.getElementById("memText");
+    const title = titleInput.value.trim();
+    const text = textInput.value.trim();
+    if (!title || !text) return;
+
+    const saved = JSON.parse(localStorage.getItem("alanoud_memories") || "[]");
+    saved.push({ title, text });
+    localStorage.setItem("alanoud_memories", JSON.stringify(saved));
+
+    titleInput.value = "";
+    textInput.value = "";
+    renderCustomItems("alanoud_memories", "memoriesList", "💗");
+}
+
+function addWish() {
+    const titleInput = document.getElementById("wishTitle");
+    const textInput = document.getElementById("wishText");
+    const title = titleInput.value.trim();
+    const text = textInput.value.trim();
+    if (!title || !text) return;
+
+    const saved = JSON.parse(localStorage.getItem("alanoud_wishes") || "[]");
+    saved.push({ title, text });
+    localStorage.setItem("alanoud_wishes", JSON.stringify(saved));
+
+    titleInput.value = "";
+    textInput.value = "";
+    renderCustomItems("alanoud_wishes", "wishesList", "✨");
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["💗", "💕", "💖", "🌸", "✨", "🌙"][Math.floor(Math.random() * 6)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 9000);
+}
+
+renderCustomItems("alanoud_memories", "memoriesList", "💗");
+renderCustomItems("alanoud_wishes", "wishesList", "✨");
+setInterval(createHeart, 450);
+</script>
+
+</body>
+</html>
